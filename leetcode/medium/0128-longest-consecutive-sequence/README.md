@@ -10,11 +10,12 @@ You must write an algorithm that runs in `O(n)` time.
 
  
 
+Original
+Python
  **Example 1:** 
 
 ```
-Input: nums = [100,4,200,1,3,2]
-Output: 4
+Input:nums = [100, 4, 200, 1, 3, 2]Output: 4
 Explanation: The longest consecutive elements sequence is [1, 2, 3, 4]. Therefore its length is 4.
 
 ```
@@ -22,16 +23,14 @@ Explanation: The longest consecutive elements sequence is [1, 2, 3, 4]. Therefor
  **Example 2:** 
 
 ```
-Input: nums = [0,3,7,2,5,8,4,6,0,1]
-Output: 9
+Input:nums = [0, 3, 7, 2, 5, 8, 4, 6, 0, 1]Output: 9
 
 ```
 
  **Example 3:** 
 
 ```
-Input: nums = [1,0,1,2]
-Output: 3
+Input:nums = [1, 0, 1, 2]Output: 3
 
 ```
 
@@ -45,9 +44,9 @@ Output: 3
 ## Solution
 
 **Language:** Python  
-**Runtime:** 55 ms (beats 55.98%)  
-**Memory:** 26.8 MB (beats 80.20%)  
-**Submitted:** 2026-10-30T15:10:34.956Z  
+**Runtime:** 51 ms (beats 88.12%)  
+**Memory:** 26.7 MB (beats 52.29%)  
+**Submitted:** 2026-12-12T19:24:01.327Z  
 
 ```py
 class Solution(object):
@@ -57,17 +56,15 @@ class Solution(object):
         :rtype: int
         """
         s=set(nums)
-        count =0
+        count=0
         longest=0
         for i in s:
             if i-1 not in s :
                 count =1
-                while i+1 in s:
-                    i+=1
-                    count+=1
+                while i+count in s:
+                    count=count+1
                 longest=max(longest,count)
-        return longest
-        
+        return longest 
 ```
 
 ---

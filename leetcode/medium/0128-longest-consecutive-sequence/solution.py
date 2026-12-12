@@ -5,14 +5,12 @@ class Solution(object):
         :rtype: int
         """
         s=set(nums)
-        count =0
+        count=0
         longest=0
         for i in s:
             if i-1 not in s :
                 count =1
-                while i+1 in s:
-                    i+=1
-                    count+=1
+                while i+count in s:
+                    count=count+1
                 longest=max(longest,count)
-        return longest
-        
+        return longest 
